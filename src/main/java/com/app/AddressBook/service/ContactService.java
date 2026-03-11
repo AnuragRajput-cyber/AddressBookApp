@@ -23,7 +23,7 @@ public class ContactService {
 	public List<Contact> getAllContacts(){
 		return repository.findAll();
 	}
-	
+	//update By id
 	public Contact updateById(Long id,Contact updatedContact) {
 		Contact existing=repository.findById(id).orElseThrow(()->new RuntimeException("Contact Not found!"));
 		existing.setFirstName(updatedContact.getFirstName());
@@ -36,9 +36,6 @@ public class ContactService {
 	    existing.setEmail(updatedContact.getEmail());
 	    return repository.save(existing);
 	}
-	public void deleteById(Long id) {
-		Contact existing=repository.findById(id).orElseThrow(()->new RuntimeException("Contact Not Found!"));
-		repository.delete(existing);
-	}
+	
 	
 }

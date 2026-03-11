@@ -27,16 +27,12 @@ public class ContactController {
 	public Contact addContact(@RequestBody Contact contact){    //JSON -> java Object
 	    return service.addContact(contact);
 	}
-	
+	//update by id
 	@PutMapping("/{id}")
 	public Contact updateById(@PathVariable Long id,@RequestBody Contact updateContact) {
 		return service.updateById(id, updateContact);
 	}
-	@DeleteMapping("/{id}")
-	public String deleteById(@PathVariable Long id) {
-		service.deleteById(id);
-		return "Contact deleted Successfullly of id:"+id;
-	}
+	
 	@GetMapping
 	public List<Contact> getAllContacts() {
 		return service.getAllContacts();
